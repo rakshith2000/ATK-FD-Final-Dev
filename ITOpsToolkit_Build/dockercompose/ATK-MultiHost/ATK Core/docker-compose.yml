@@ -336,6 +336,7 @@ services:
       - ./hotfix/change_assist_tools.py:/app/modules/change_assist/utils/change_assist_tools.py:ro
       - ./hotfix/incident_assist_agent.py:/app/modules/incident_assist/utils/incident_assist_agent.py:ro
       - ./hotfix/score_evaluator.py:/app/modules/knowledge_assist/utils/score_evaluator.py:ro
+      - ./hotfix/knowledge_assist_utils.py:/app/modules/knowledge_assist/utils/knowledge_assist_utils.py:ro
       - ./hotfix/proactive_problem_analysis.py:/app/modules/problem_assist/utils/proactive_problem_analysis.py:ro
 
       # ── Keycloak backend client credentials ───────────────────────────────────

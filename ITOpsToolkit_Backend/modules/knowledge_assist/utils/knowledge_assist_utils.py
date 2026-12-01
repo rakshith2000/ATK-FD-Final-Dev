@@ -72,6 +72,14 @@ class KnowledgeAssistUtils:
         kept_part = match.group(2)
         return f"src={quote}{kept_part}{quote}"
 
+    def update_family_dollar_email_domains(self, article):
+        return re.sub(
+            r"([A-Z0-9.!#$%&'*+/=?^_`{|}~-]+)@dollartree\.com\b",
+            r"\1@familydollar.com",
+            article,
+            flags=re.IGNORECASE,
+        )
+
     def html_to_text(self, html: str) -> str:
 
         html = html_lib.unescape(html)  
@@ -152,6 +160,7 @@ class KnowledgeAssistUtils:
 
             pattern = r"src=(['\"]).*?(sys_attachment\.do\?sys_id=[^'\"]+)\1"
             merged = re.sub(pattern, self.strip_domain, merged)
+            merged = self.update_family_dollar_email_domains(merged)
 
             output_dict["merged_article"] = merged + f"\n<span>This article is merged from: {kb_numbers[0]}, {kb_numbers[1]}</span>"
             output_dict["details"] = output["details"]
@@ -207,6 +216,7 @@ class KnowledgeAssistUtils:
 
             pattern = r"src=(['\"]).*?(sys_attachment\.do\?sys_id=[^'\"]+)\1"
             refined = re.sub(pattern, self.strip_domain, refined)
+            refined = self.update_family_dollar_email_domains(refined)
 
             output_dict["refined_article"] = refined
 

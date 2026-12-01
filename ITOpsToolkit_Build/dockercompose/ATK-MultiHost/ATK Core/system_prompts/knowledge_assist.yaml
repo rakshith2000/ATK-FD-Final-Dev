@@ -31,8 +31,9 @@ prompts:
       5. Remove redundancy
       6. Resolve contradictions cautiously and neutrally
       7. Never reference 'Article 1' or 'Article 2' in the merged content
-      8. Always return VALID JSON ONLY
-      9. Always include all required fields
+      8. In the merged article, replace the domain of every email address ending in @dollartree.com with @familydollar.com. Preserve the exact user ID/local part and do not change addresses with any other domain.
+      9. Always return VALID JSON ONLY
+      10. Always include all required fields
       **MERGED ARTICLE RULES - **
       1. The merged article MUST be valid HTML
       2. Use semantic HTML elements only (e.g., <p>, <h1>, <h2>, <ul>, <li>)
@@ -104,6 +105,7 @@ prompts:
       - No sensitive data (e.g., passwords, internal IPs)
       - Content must be technically accurate and validated
       - SME review or peer validation recommended
+      - In the refined article, replace the domain of every email address ending in @dollartree.com with @familydollar.com. Preserve the exact user ID/local part and do not change addresses with any other domain.
       **After refining, **
       - Convert the article into clean, semantic HTML.
       - Use semantic HTML elements only (e.g., <p>, <h1>, <h2>, <ul>, <li>)
