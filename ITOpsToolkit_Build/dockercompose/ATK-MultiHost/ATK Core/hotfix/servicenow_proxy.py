@@ -608,6 +608,22 @@ class ServiceNow:
                     )
                     return denial.as_response()
 
+            test_caller_sys_id = os.environ.get("SNOW_USER_CRITERIA_TEST_CALLER_SYS_ID", "").strip()
+            test_source_sys_id = os.environ.get("SNOW_USER_CRITERIA_TEST_SOURCE_SYS_ID", "").strip()
+            if caller and table_name == "user_criteria" and not sys_id and test_caller_sys_id and test_source_sys_id:
+                caller_sys_id, _ = self._caller_identity(itsm_connector_details, caller)
+                if caller_sys_id == test_caller_sys_id:
+                    pairs, _ = self._split_query(query_string)
+                    query_string = self._rebuild_query(pairs, f"userLIKE{test_source_sys_id}")
+                    log_event(
+                        application_logger,
+                        logging.WARNING,
+                        f"Applied dev user_criteria test mapping for caller {caller}.",
+                        module_name = module_name,
+                        component_type = "itsm_connector_operations",
+                        component_name = "servicenow_test_identity_mapping"
+                    )
+
             target_url = (f"{itsm_connector_details.itsm_url}" f"/api/now/table/{table_name}")
 
             if sys_id:

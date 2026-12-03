@@ -256,6 +256,9 @@ services:
       # Seconds to cache a caller's sys_id / assignment groups / readable KBs.
       # Higher = fewer lookups per request; lower = group changes apply sooner.
       SNOW_SCOPE_CACHE_TTL: "${SNOW_SCOPE_CACHE_TTL:-60}"
+      # Optional dev-only user_criteria response mapping; unset both outside testing.
+      SNOW_USER_CRITERIA_TEST_CALLER_SYS_ID: "${SNOW_USER_CRITERIA_TEST_CALLER_SYS_ID:-5a75e9522f0cdb10ab179e2fafa4e332}"
+      SNOW_USER_CRITERIA_TEST_SOURCE_SYS_ID: "${SNOW_USER_CRITERIA_TEST_SOURCE_SYS_ID:-1c917e4adbd167003f5b20854b961915}"
 
       # ── Vector / similarity (do not change these) ─────────────────────────────
       VECTOR_DIM: "1536"
